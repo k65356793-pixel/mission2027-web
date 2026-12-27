@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>MISSION 2027</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">MISSION <span>2027</span></div><div class="sub">Small steps. Serious results.</div></div><div class="datebox" id="todayLabel"></div></header>
+<div class="nav">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="study">Study</button><button data-tab="creator">Techie Beam</button><button data-tab="gym">Gym & Habits</button><button data-tab="reports">Reports</button><button data-tab="plan">Routine</button>
+</div>
+<section id="home" class="section active">
+<div class="card hero"><div><span class="pill">TODAY'S MISSION</span><h1 id="greeting">Let's get to work.</h1><div class="muted">Consistency beats intensity.</div><div class="big green" id="doneCount">0/0</div><div class="sub">habits completed today</div></div><div class="ring" id="progressRing"><b id="progressText">0%</b></div></div>
+<div class="grid">
+<div class="metric"><span class="muted">Study time</span><b id="studyTotal">0h 0m</b><small class="muted">Target: 8 hours</small></div>
+<div class="metric"><span class="muted">Short uploaded</span><b id="uploadStatus">Not yet</b><small class="muted">Daily creator goal</small></div>
+<div class="metric"><span class="muted">Gym</span><b id="gymStatus">Pending</b><small class="muted">Sunday can be rest day</small></div>
+<div class="metric"><span class="muted">Sleep</span><b id="sleepStatus">—</b><small class="muted">Target: 7 hours</small></div>
+</div>
+<div class="card"><div class="row"><h2>Today's checklist</h2><span class="tag" id="checkHint">Tap to complete</span></div><div id="homeHabits"></div></div>
+<div class="card"><h2>Quick note</h2><textarea id="dailyNote" rows="3" placeholder="What went well? What needs work?"></textarea><div class="sub">Saved automatically on this device.</div></div>
+</section>
+<section id="study" class="section">
+<div class="card"><h2>RRB Group D — Study tracker</h2><div class="grid"><div class="metric"><span class="muted">Today's study</span><b id="studyTotal2">0h 0m</b></div><div class="metric"><span class="muted">Daily target</span><b>8h 00m</b></div></div>
+<div class="field"><label>Track time for</label><select id="timerSubject"><option>Mathematics</option><option>Reasoning</option><option>General Science</option><option>GK / GS</option><option>Revision & Practice</option></select></div>
+<div class="row"><div class="timer" id="timerDisplay">00:00:00</div><div class="btnrow"><button class="primary" id="timerStart">Start</button><button id="timerStop">Stop & Save</button></div></div><p class="note">Timer runs while this page is open. If you leave or close the page, stop and save first.</p>
+<h3 style="margin-top:18px">Subject-wise minutes today</h3><div id="subjectInputs"></div>
+<div class="field"><label>Lectures completed today</label><input type="number" min="0" id="lectures" placeholder="e.g. 2"></div><div class="field"><label>Questions practiced today</label><input type="number" min="0" id="questions" placeholder="e.g. 50"></div><div class="field"><label>Mock test score (optional)</label><input type="number" min="0" max="100" id="mock" placeholder="Out of 100"></div>
+<button class="primary" id="saveStudy">Save study record</button></div>
+</section>
+<section id="creator" class="section">
+<div class="card"><h2>Techie Beam — Daily Short</h2><p class="note">Keep the channel moving without letting it take over study time.</p><div id="creatorHabits"></div><div class="field"><label>Video title / idea</label><input id="videoIdea" type="text" placeholder="Today's Short idea"></div><div class="field"><label>Link (optional)</label><input id="videoLink" type="text" placeholder="YouTube URL"></div><button class="primary" id="saveCreator">Save creator progress</button></div>
+<div class="card"><h2>Creator rule</h2><div class="note">Batch-shoot when possible. Aim for a small daily publishing workflow. Protect your study blocks first.</div></div>
+</section>
+<section id="gym" class="section">
+<div class="card"><h2>Gym & personal habits</h2><div id="gymHabits"></div><div class="field"><label>Workout type</label><select id="workoutType"><option>Push</option><option>Pull</option><option>Legs / Shoulders</option><option>Cardio</option><option>Rest day</option><option>Other</option></select></div><div class="field"><label>Workout duration (minutes)</label><input type="number" id="workoutMinutes" min="0" placeholder="e.g. 90"></div><div class="field"><label>Sleep last night (hours)</label><input type="number" id="sleepHours" min="0" max="24" step=".5" placeholder="e.g. 7"></div><button class="primary" id="saveGym">Save gym & habits</button></div>
+</section>
+<section id="reports" class="section">
+<div class="card"><h2>Last 7 days — study hours</h2><div class="bars" id="weeklyBars"></div></div>
+<div class="card"><div class="row"><h2>Monthly calendar</h2><input type="month" id="monthPick" style="width:auto"></div><div class="calendar" id="calendar"></div><p class="note">Green = all daily habits completed · Yellow = some completed · No fill = no recorded activity.</p></div>
+<div class="card"><h2>Data backup</h2><p class="note">Your records are stored in this browser on this device. Export a backup regularly, especially before clearing browser data.</p><div class="btnrow"><button class="primary" id="exportData">Export backup</button><button id="importBtn">Import backup</button><button class="danger" id="clearDay">Clear today's record</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+</section>
+<section id="plan" class="section"></section>
+<div class="foot">MISSION 2027 · Your progress, your responsibility.</div>
+</main>
+<script src="app.js"></script><script src="extras.js"></script><script src="ai.js"></script></body></html>
